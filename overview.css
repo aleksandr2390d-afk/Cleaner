@@ -1,0 +1,346 @@
+.overview .hero {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(232px, 31vh, 304px);
+  position: relative;
+  gap: clamp(35px, 4.2vw, 95px);
+  padding: 23px 4.7%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 87% 95%, #554bde18, transparent 58%), var(--card);
+  border-radius: 18px;
+}
+.overview .hero.fallback {
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.contour {
+  position: absolute;
+  right: 0;
+  width: 48%;
+  top: 0;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, black 45%);
+}
+.gauge {
+  position: relative;
+  width: clamp(181px, 25.5vh, 247px);
+  max-width: 26%;
+  flex: none;
+}
+.gauge svg {
+  width: 100%;
+}
+.gauge > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.gauge strong {
+  font-size: clamp(29px, 2.95vw, 43px);
+  letter-spacing: -1.9px;
+  font-weight: 650;
+  line-height: 1.12;
+}
+.gauge strong span {
+  font-size: 0.62em;
+  margin-left: 2px;
+  letter-spacing: -0.5px;
+  font-weight: 570;
+}
+.gauge small {
+  font-size: 12.5px;
+}
+.diskData {
+  min-width: 0;
+}
+.diskName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  font-weight: 610;
+  width: fit-content;
+  position: relative;
+  max-width: min(360px, 100%);
+}
+.diskName svg {
+  color: var(--base);
+}
+.diskName select {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+}
+.diskName:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+select option {
+  background: var(--card);
+  color: var(--text);
+}
+.diskData p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.diskMetrics {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 47px);
+  margin-top: 30px;
+}
+.diskMetrics > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(18px, 2.4vw, 47px);
+}
+.diskMetrics span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--base);
+}
+.diskMetrics i {
+  width: 8px;
+  height: 8px;
+  background: var(--violet);
+  border-radius: 50%;
+}
+.diskMetrics > div + div i {
+  background: var(--cyan);
+}
+.diskMetrics strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(19px, 1.75vw, 28px);
+  letter-spacing: -0.65px;
+  font-weight: 595;
+  white-space: nowrap;
+}
+.refresh {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+}
+.overview .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px clamp(18px, 2vw, 30px);
+  position: relative;
+  text-align: left;
+  min-height: clamp(96px, 12.5vh, 122px);
+}
+.metric + .metric:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 51%;
+  width: 1px;
+  background: var(--line);
+}
+.metric:hover {
+  background: var(--hover);
+}
+.metric:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.metric > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.metric span {
+  color: var(--base);
+  font-size: 13.5px;
+  letter-spacing: -0.15px;
+  font-weight: 480;
+}
+.metric strong {
+  line-height: 1;
+  font-size: 23px;
+  font-weight: 560;
+}
+.metricIcon svg {
+  width: 22px;
+  height: 22px;
+}
+.metric .arrow {
+  margin-left: auto;
+  color: var(--faint);
+  width: 16px;
+  height: 16px;
+  transition: transform 0.16s;
+}
+.metric:hover .arrow {
+  transform: translateX(2px);
+  color: var(--text);
+}
+.activity {
+  overflow: hidden;
+}
+.activityEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px 24px 27px;
+  text-align: center;
+  min-height: clamp(164px, 22vh, 258px);
+}
+.activityEmpty h3 {
+  margin: 6px 0;
+}
+.activityEmpty p {
+  font-size: 13px;
+}
+.activityArtwork {
+  position: relative;
+  color: var(--artLine);
+  width: 100px;
+}
+.activityArtwork .lucide {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 40px;
+  top: 30px;
+  color: var(--accent);
+}
+.activityRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  font-size: 13.5px;
+}
+.activityRow p {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.activityRow + .activityRow {
+  border-top: 1px solid var(--line);
+}
+.activityRow svg {
+  color: var(--faint);
+  width: 20px;
+}
+.activityRow.completed svg {
+  color: var(--cyan);
+}
+.activityRow.failed svg,
+.activityRow.incomplete svg {
+  color: #e8a053;
+}
+@media (max-width: 1130px) {
+  .metric {
+    padding: 15px;
+    gap: 11px;
+  }
+  .metric span {
+    font-size: 12.5px;
+  }
+  .metricIcon {
+    width: 37px;
+    height: 37px;
+  }
+  .contour {
+    width: 41%;
+  }
+}
+@media (max-width: 980px) {
+  .metric .arrow {
+    display: none;
+  }
+  .metric {
+    padding: 13px;
+    gap: 10px;
+  }
+  .metric span {
+    font-size: 12px;
+  }
+  .contour {
+    width: 33%;
+    opacity: 0.7;
+  }
+  .overview .hero {
+    gap: 25px;
+    padding: 18px 3.7%;
+    min-height: 206px;
+  }
+  .diskName {
+    font-size: 17px;
+  }
+  .diskMetrics {
+    margin-top: 21px;
+  }
+}
+@media (max-height: 740px) {
+  .overview .hero {
+    min-height: 202px;
+    padding-block: 14px;
+  }
+  .metric {
+    min-height: 85px;
+    padding-block: 12px;
+  }
+  .activityEmpty {
+    padding-block: 12px 19px;
+    min-height: 140px;
+  }
+}
+@media (max-height: 810px) {
+  .activityEmpty {
+    min-height: 145px;
+    padding-block: 8px 18px;
+  }
+  .overview .sectionHeading {
+    margin-block: 20px 11px;
+  }
+}
+@media (max-height: 695px) {
+  .overview .hero {
+    min-height: 180px;
+    padding-block: 8px;
+  }
+  .overview .sectionHeading {
+    margin-block: 16px 10px;
+  }
+  .activityEmpty {
+    min-height: 129px;
+    padding: 6px 20px 14px;
+  }
+  .activityArtwork {
+    width: 82px;
+  }
+  .activityArtwork .lucide {
+    width: 16px;
+    height: 16px;
+    left: 33px;
+    top: 25px;
+  }
+  .activityEmpty h3 {
+    margin: 2px 0;
+  }
+  .activityEmpty p {
+    font-size: 12px;
+  }
+  .gauge {
+    width: 160px;
+  }
+}
